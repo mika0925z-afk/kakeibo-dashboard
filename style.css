@@ -1,0 +1,235 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  background: linear-gradient(160deg, #fdf3ee 0%, #fbe8ec 50%, #f6e0e9 100%);
+  color: #6b4f4f;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin: 0 0 6px;
+  color: #c97b8a;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin: 0;
+  color: #b08a8a;
+  font-size: 14px;
+}
+
+/* Summary cards */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: #fffaf7;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 6px 16px rgba(201, 123, 138, 0.12);
+  border: 2px solid transparent;
+}
+
+.card-icon { font-size: 26px; }
+.card-label { font-size: 13px; color: #a98a8a; }
+.card-value { font-size: 22px; font-weight: bold; }
+
+.card-income  { border-color: #ffd1dc; }
+.card-income  .card-value { color: #e0789a; }
+
+.card-expense { border-color: #ffe3c2; }
+.card-expense .card-value { color: #e0a45c; }
+
+.card-sales   { border-color: #cdeacb; }
+.card-sales   .card-value { color: #6fae6f; }
+
+.card-cost    { border-color: #d6e0fb; }
+.card-cost    .card-value { color: #7e93d6; }
+
+.card-balance { border-color: #f4cdfb; background: #fff5fb; }
+.card-balance .card-value { color: #c97bd0; }
+
+/* Layout */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: #fffaf7;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(201, 123, 138, 0.1);
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 17px;
+  color: #c97b8a;
+}
+
+/* Form */
+#entryForm label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #a98a8a;
+  margin-bottom: 12px;
+  gap: 4px;
+}
+
+#entryForm input,
+#entryForm select {
+  border: 1.5px solid #f4d4dd;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 14px;
+  background: #fffdfc;
+  color: #6b4f4f;
+  font-family: inherit;
+}
+
+#entryForm input:focus,
+#entryForm select:focus {
+  outline: none;
+  border-color: #e0789a;
+}
+
+#entryForm button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #f6a8c0, #f7c9a0);
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 4px;
+  box-shadow: 0 4px 12px rgba(246, 168, 192, 0.4);
+  transition: transform 0.12s ease;
+}
+
+#entryForm button:hover {
+  transform: translateY(-1px);
+}
+
+/* Chart */
+.chart-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Entry list */
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.entry-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff5f1;
+  border-left: 5px solid #ccc;
+  font-size: 14px;
+}
+
+.entry-list li.type-income  { border-left-color: #e0789a; }
+.entry-list li.type-expense { border-left-color: #e0a45c; }
+.entry-list li.type-sales   { border-left-color: #6fae6f; }
+.entry-list li.type-cost    { border-left-color: #7e93d6; }
+
+.entry-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-title { font-weight: bold; }
+.entry-date  { font-size: 11px; color: #b08a8a; }
+
+.entry-amount { font-weight: bold; }
+
+.entry-list li.type-income  .entry-amount,
+.entry-list li.type-sales   .entry-amount { color: #6fae6f; }
+.entry-list li.type-expense .entry-amount,
+.entry-list li.type-cost    .entry-amount { color: #e0789a; }
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  color: #c9a3a3;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 10px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #c9a3a3;
+  font-size: 13px;
+  margin-top: 16px;
+}

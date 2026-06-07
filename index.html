@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おうちの家計簿ダッシュボード</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <h1>🌷 おうちの家計簿ダッシュボード</h1>
+    <p class="subtitle">収入・支出・売上・経費がひと目でわかる💖</p>
+  </header>
+
+  <section class="summary-cards">
+    <div class="card card-income">
+      <span class="card-icon">💰</span>
+      <span class="card-label">収入</span>
+      <span class="card-value" id="totalIncome">¥0</span>
+    </div>
+    <div class="card card-expense">
+      <span class="card-icon">🛍️</span>
+      <span class="card-label">支出</span>
+      <span class="card-value" id="totalExpense">¥0</span>
+    </div>
+    <div class="card card-sales">
+      <span class="card-icon">📈</span>
+      <span class="card-label">売上</span>
+      <span class="card-value" id="totalSales">¥0</span>
+    </div>
+    <div class="card card-cost">
+      <span class="card-icon">🧾</span>
+      <span class="card-label">経費</span>
+      <span class="card-value" id="totalCost">¥0</span>
+    </div>
+    <div class="card card-balance">
+      <span class="card-icon">✨</span>
+      <span class="card-label">差引残高</span>
+      <span class="card-value" id="balance">¥0</span>
+    </div>
+  </section>
+
+  <section class="main-grid">
+    <div class="panel form-panel">
+      <h2>📝 記録を追加</h2>
+      <form id="entryForm">
+        <label>
+          種類
+          <select id="type" required>
+            <option value="income">収入</option>
+            <option value="expense">支出</option>
+            <option value="sales">売上</option>
+            <option value="cost">経費</option>
+          </select>
+        </label>
+        <label>
+          項目名
+          <input type="text" id="title" placeholder="例：お給料、ランチ代…" required>
+        </label>
+        <label>
+          金額（円）
+          <input type="number" id="amount" min="0" placeholder="例：5000" required>
+        </label>
+        <label>
+          日付
+          <input type="date" id="date" required>
+        </label>
+        <button type="submit">追加する 🌸</button>
+      </form>
+    </div>
+
+    <div class="panel chart-panel">
+      <h2>🍰 内訳グラフ</h2>
+      <div class="chart-wrap">
+        <canvas id="chart" width="260" height="260"></canvas>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </div>
+
+    <div class="panel list-panel">
+      <h2>📋 履歴</h2>
+      <ul class="entry-list" id="entryList"></ul>
+      <p class="empty-msg" id="emptyMsg">まだ記録がありません。左のフォームから追加してね♪</p>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
